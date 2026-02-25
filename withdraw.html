@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Withdraw - VC Coin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">VC</div>
+        <span>VC Coin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="exchange.html">Exchange</a>
+        <a href="convert.html">Convert</a>
+        <a href="withdraw.html" class="active">Withdraw</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-wallet" id="navWallet">
+          <i class="fas fa-wallet"></i>
+          <span id="navBalance">5,240.00 VC</span>
+        </div>
+        <div class="nav-user" id="navUser" onclick="toggleUserDropdown()">
+          <span id="navUserInitial">J</span>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <a href="dashboard.html#wallet"><i class="fas fa-wallet"></i> My Wallet</a>
+            <div class="divider"></div>
+            <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="exchange.html"><i class="fas fa-exchange-alt"></i> Exchange</a>
+    <a href="convert.html"><i class="fas fa-sync-alt"></i> Convert</a>
+    <a href="withdraw.html" class="active"><i class="fas fa-money-bill-wave"></i> Withdraw</a>
+    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a href="admin.html"><i class="fas fa-cog"></i> Admin</a>
+    <div class="mobile-nav-actions">
+      <a href="#" class="btn btn-ghost btn-block" onclick="logout(); return false;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== WITHDRAWAL PAGE ===== -->
+  <div class="dashboard page-content">
+    <div class="container">
+      <div class="withdraw-container">
+
+        <div class="dash-welcome animate-on-scroll" style="text-align:center;">
+          <h1>Withdraw <span class="text-purple">Funds</span></h1>
+          <p>Withdraw your VC Coin to your external wallet</p>
+        </div>
+
+        <!-- Balance Info Cards -->
+        <div class="withdraw-info animate-on-scroll">
+          <div class="withdraw-info-card">
+            <div class="info-label"><i class="fas fa-wallet" style="margin-right: 4px;"></i> Available Balance</div>
+            <div class="info-value text-green">5,240.00 VC</div>
+          </div>
+          <div class="withdraw-info-card">
+            <div class="info-label"><i class="fas fa-arrow-down" style="margin-right: 4px;"></i> Minimum Withdrawal</div>
+            <div class="info-value text-cyan">500 VC</div>
+          </div>
+        </div>
+
+        <!-- Admin Approval Notice -->
+        <div class="animate-on-scroll" style="padding: 14px 18px; background: rgba(132,119,209,0.1); border: 1px solid rgba(132,119,209,0.2); border-radius: 10px; margin-bottom: 24px; font-size: 0.9rem; display: flex; align-items: flex-start; gap: 10px;">
+          <i class="fas fa-info-circle text-purple" style="margin-top: 2px;"></i>
+          <div>
+            <strong>Admin Approval Required</strong>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">
+              All withdrawals are reviewed and approved by our team within 24-48 hours. A 5% admin fee applies.
+            </p>
+          </div>
+        </div>
+
+        <!-- Withdrawal Form -->
+        <div class="exchange-card animate-on-scroll">
+          <h3 style="margin-bottom: 20px; font-size: 1.2rem;">
+            <i class="fas fa-money-bill-wave text-purple" style="margin-right: 8px;"></i>Withdrawal Request
+          </h3>
+
+          <form id="withdrawForm" onsubmit="submitWithdrawal(event)">
+            <div class="form-group">
+              <label class="form-label">Withdrawal Amount (VC)</label>
+              <div class="input-group">
+                <i class="fas fa-coins input-icon"></i>
+                <input type="number" class="form-input" id="withdrawAmount" placeholder="Minimum 500 VC" min="500" step="0.01" oninput="calculateWithdrawal()">
+              </div>
+              <div class="form-error" id="withdrawAmountError">Minimum 500 VC required. Check your balance.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Wallet Address (USDT - TRC20/BEP20)</label>
+              <div class="input-group">
+                <i class="fas fa-address-card input-icon"></i>
+                <input type="text" class="form-input" id="withdrawAddress" placeholder="Enter your wallet address">
+              </div>
+              <div class="form-error" id="withdrawAddressError">Please enter a valid wallet address</div>
+            </div>
+
+            <div class="exchange-result" id="withdrawResult" style="display:none;">
+              <div class="result-row">
+                <span>Withdrawal Amount</span>
+                <span id="withdrawVC">0.00 VC</span>
+              </div>
+              <div class="result-row">
+                <span>Current Rate</span>
+                <span>1 VC = $<span id="withdrawRate">2.45</span></span>
+              </div>
+              <div class="result-row">
+                <span>Gross Value</span>
+                <span id="withdrawGross">$0.00</span>
+              </div>
+              <div class="result-row">
+                <span>Admin Fee (5%)</span>
+                <span style="color: #ff4757;" id="withdrawFee">-$0.00</span>
+              </div>
+              <div class="result-row total">
+                <span>You Receive</span>
+                <span class="text-green" id="withdrawReceive">$0.00 USDT</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-secondary btn-block btn-lg" id="withdrawBtn" disabled>
+              <i class="fas fa-paper-plane"></i> Submit Withdrawal Request
+            </button>
+          </form>
+        </div>
+
+        <!-- Withdrawal History -->
+        <div class="table-container animate-on-scroll" style="margin-top: 32px;">
+          <div class="table-header">
+            <h3><i class="fas fa-history" style="margin-right: 8px;"></i>Withdrawal History</h3>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Fee</th>
+                  <th>Net Amount</th>
+                  <th>Wallet</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Feb 22, 2026</td>
+                  <td>800 VC</td>
+                  <td>$94.00</td>
+                  <td>$1,786.00</td>
+                  <td style="font-family: monospace; font-size: 0.8rem;">TXx...8f4d</td>
+                  <td><span class="status-badge pending"><i class="fas fa-circle" style="font-size:6px;"></i> Pending</span></td>
+                </tr>
+                <tr>
+                  <td>Feb 19, 2026</td>
+                  <td>600 VC</td>
+                  <td>$67.50</td>
+                  <td>$1,282.50</td>
+                  <td style="font-family: monospace; font-size: 0.8rem;">TXx...8f4d</td>
+                  <td><span class="status-badge approved"><i class="fas fa-circle" style="font-size:6px;"></i> Approved</span></td>
+                </tr>
+                <tr>
+                  <td>Feb 14, 2026</td>
+                  <td>1,000 VC</td>
+                  <td>$112.50</td>
+                  <td>$2,137.50</td>
+                  <td style="font-family: monospace; font-size: 0.8rem;">TXx...8f4d</td>
+                  <td><span class="status-badge approved"><i class="fas fa-circle" style="font-size:6px;"></i> Approved</span></td>
+                </tr>
+                <tr>
+                  <td>Feb 10, 2026</td>
+                  <td>500 VC</td>
+                  <td>$55.00</td>
+                  <td>$1,045.00</td>
+                  <td style="font-family: monospace; font-size: 0.8rem;">TXx...8f4d</td>
+                  <td><span class="status-badge rejected"><i class="fas fa-circle" style="font-size:6px;"></i> Rejected</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRMATION MODAL ===== -->
+  <div class="modal-overlay" id="withdrawModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Confirm Withdrawal</h3>
+        <button class="modal-close" onclick="closeModal('withdrawModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="withdrawModalContent">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('withdrawModal')">Cancel</button>
+        <button class="btn btn-secondary btn-sm" onclick="executeWithdrawal()">
+          <i class="fas fa-check"></i> Confirm Withdrawal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS MODAL ===== -->
+  <div class="modal-overlay" id="withdrawSuccessModal">
+    <div class="modal">
+      <div class="modal-body">
+        <div class="success-animation">
+          <div class="success-checkmark" style="background: linear-gradient(135deg, var(--purple), var(--cyan));">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3>Withdrawal Submitted!</h3>
+          <p>Your withdrawal request has been submitted and is pending admin approval. You'll be notified once processed.</p>
+          <div style="display: flex; gap: 12px; justify-content: center;">
+            <a href="dashboard.html" class="btn btn-outline btn-sm">Dashboard</a>
+            <button class="btn btn-secondary btn-sm" onclick="closeModal('withdrawSuccessModal')">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">VC</div>
+            <span>VC Coin</span>
+          </a>
+          <p>The future of cryptocurrency investment. Build your wealth with our secure, transparent, and rewarding platform.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="exchange.html">Exchange</a>
+          <a href="convert.html">Convert VC</a>
+          <a href="withdraw.html">Withdraw</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VC Coin. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

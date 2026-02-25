@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - VC Coin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">VC</div>
+        <span>VC Coin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="exchange.html">Exchange</a>
+        <a href="convert.html">Convert</a>
+        <a href="withdraw.html">Withdraw</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline btn-sm active">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm">Sign Up</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="exchange.html"><i class="fas fa-exchange-alt"></i> Exchange</a>
+    <a href="convert.html"><i class="fas fa-sync-alt"></i> Convert</a>
+    <a href="withdraw.html"><i class="fas fa-money-bill-wave"></i> Withdraw</a>
+    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <div class="mobile-nav-actions">
+      <a href="login.html" class="btn btn-outline btn-block">Login</a>
+      <a href="signup.html" class="btn btn-primary btn-block">Sign Up</a>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <div class="auth-page">
+    <div class="auth-card page-content">
+      <div class="auth-header">
+        <a href="index.html" class="logo" style="justify-content:center; margin-bottom: 20px;">
+          <div class="logo-icon">VC</div>
+          <span>VC Coin</span>
+        </a>
+        <h2>Welcome Back</h2>
+        <p>Sign in to your account to continue trading</p>
+      </div>
+
+      <!-- Login Method Tabs -->
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchLoginTab('email')">
+          <i class="fas fa-envelope" style="margin-right:6px;"></i> Email
+        </div>
+        <div class="auth-tab" onclick="switchLoginTab('mobile')">
+          <i class="fas fa-mobile-alt" style="margin-right:6px;"></i> Mobile
+        </div>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <!-- Email Login -->
+        <div id="emailLogin">
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-group">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" class="form-input" id="loginEmail" placeholder="Enter your email" autocomplete="email">
+            </div>
+            <div class="form-error" id="loginEmailError">Please enter a valid email address</div>
+          </div>
+        </div>
+
+        <!-- Mobile Login -->
+        <div id="mobileLogin" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">Mobile Number</label>
+            <div class="input-group">
+              <i class="fas fa-phone input-icon"></i>
+              <input type="tel" class="form-input" id="loginMobile" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+            </div>
+            <div class="form-error" id="loginMobileError">Please enter a valid mobile number</div>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group" id="passwordGroup">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <i class="fas fa-lock input-icon"></i>
+            <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" class="input-toggle" onclick="togglePassword('loginPassword', this)">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+          <div class="form-error" id="loginPasswordError">Password is required</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 24px;">
+          <label class="form-checkbox" style="font-size: 0.85rem; color: var(--text-secondary);">
+            <input type="checkbox" id="rememberMe"> Remember me
+          </label>
+          <a href="forgot-password.html" style="font-size: 0.85rem; color: var(--cyan); font-weight: 500;">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="loginSubmitBtn">
+          <i class="fas fa-sign-in-alt"></i> Sign In
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>or</span></div>
+
+      <button class="btn btn-outline btn-block" onclick="loginWithOTP()" id="otpLoginBtn">
+        <i class="fas fa-key"></i> Login with Email OTP
+      </button>
+
+      <!-- OTP Section (hidden by default) -->
+      <div id="otpSection" style="display:none; margin-top: 24px;">
+        <p style="text-align:center; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;">
+          Enter the 6-digit code sent to your email
+        </p>
+        <div class="otp-inputs" id="otpInputs">
+          <input type="text" class="otp-input" maxlength="1" data-index="0" oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+          <input type="text" class="otp-input" maxlength="1" data-index="1" oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+          <input type="text" class="otp-input" maxlength="1" data-index="2" oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+          <input type="text" class="otp-input" maxlength="1" data-index="3" oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+          <input type="text" class="otp-input" maxlength="1" data-index="4" oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+          <input type="text" class="otp-input" maxlength="1" data-index="5" oninput="handleOTPInput(this)" onkeydown="handleOTPKeydown(event, this)">
+        </div>
+        <div style="text-align:center; margin-top: 16px;">
+          <button class="btn btn-primary btn-block" onclick="verifyLoginOTP()">Verify & Sign In</button>
+          <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted);">
+            Didn't receive code? <button class="btn btn-ghost btn-sm" id="resendOTPBtn" onclick="resendOTP()" disabled>Resend in <span id="resendTimer">60</span>s</button>
+          </p>
+        </div>
+      </div>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="signup.html">Create Account</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

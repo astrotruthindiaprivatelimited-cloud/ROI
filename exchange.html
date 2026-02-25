@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exchange - VC Coin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">VC</div>
+        <span>VC Coin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="exchange.html" class="active">Exchange</a>
+        <a href="convert.html">Convert</a>
+        <a href="withdraw.html">Withdraw</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-wallet" id="navWallet">
+          <i class="fas fa-wallet"></i>
+          <span id="navBalance">5,240.00 VC</span>
+        </div>
+        <div class="nav-user" id="navUser" onclick="toggleUserDropdown()">
+          <span id="navUserInitial">J</span>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <a href="dashboard.html#wallet"><i class="fas fa-wallet"></i> My Wallet</a>
+            <div class="divider"></div>
+            <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="exchange.html" class="active"><i class="fas fa-exchange-alt"></i> Exchange</a>
+    <a href="convert.html"><i class="fas fa-sync-alt"></i> Convert</a>
+    <a href="withdraw.html"><i class="fas fa-money-bill-wave"></i> Withdraw</a>
+    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a href="admin.html"><i class="fas fa-cog"></i> Admin</a>
+    <div class="mobile-nav-actions">
+      <a href="#" class="btn btn-ghost btn-block" onclick="logout(); return false;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== EXCHANGE PAGE ===== -->
+  <div class="dashboard page-content">
+    <div class="container">
+      <div class="exchange-container">
+
+        <div class="dash-welcome animate-on-scroll" style="text-align:center;">
+          <h1>VC <span class="text-green">Exchange</span></h1>
+          <p>Buy or sell VC Coin at the best exchange rates</p>
+        </div>
+
+        <!-- Exchange Rate Banner -->
+        <div class="exchange-rate animate-on-scroll">
+          <i class="fas fa-chart-line text-green"></i>
+          <span>Current Rate:</span>
+          <span class="rate-value">1 VC = <span id="exchangeRate">2.45</span> USDT</span>
+          <span class="ticker-change up" id="exchangeRateChange">+5.2%</span>
+        </div>
+
+        <!-- Buy/Sell Toggle -->
+        <div class="exchange-toggle animate-on-scroll">
+          <button class="exchange-toggle-btn active" id="buyToggle" onclick="switchExchange('buy')">
+            <i class="fas fa-shopping-cart" style="margin-right:6px;"></i> Buy VC
+          </button>
+          <button class="exchange-toggle-btn" id="sellToggle" onclick="switchExchange('sell')">
+            <i class="fas fa-hand-holding-usd" style="margin-right:6px;"></i> Sell VC
+          </button>
+        </div>
+
+        <!-- Buy Card -->
+        <div class="exchange-card animate-on-scroll" id="buyCard">
+          <h3 style="margin-bottom: 20px; font-size: 1.2rem;">
+            <i class="fas fa-arrow-circle-down text-green" style="margin-right: 8px;"></i>Buy VC Coin
+          </h3>
+          
+          <div class="form-group">
+            <label class="form-label">Amount in USDT</label>
+            <div class="input-group">
+              <i class="fas fa-dollar-sign input-icon"></i>
+              <input type="number" class="form-input" id="buyAmount" placeholder="Enter USDT amount" min="1" step="0.01" oninput="calculateBuy()">
+            </div>
+            <div class="form-error" id="buyAmountError">Please enter a valid amount</div>
+          </div>
+
+          <div class="exchange-result" id="buyResult" style="display:none;">
+            <div class="result-row">
+              <span>Amount</span>
+              <span id="buyUSDT">$0.00</span>
+            </div>
+            <div class="result-row">
+              <span>Exchange Rate</span>
+              <span>1 VC = $<span id="buyRate">2.45</span></span>
+            </div>
+            <div class="result-row">
+              <span>Admin Fee (5%)</span>
+              <span style="color: #ff4757;" id="buyFee">-$0.00</span>
+            </div>
+            <div class="result-row total">
+              <span>You Receive</span>
+              <span class="text-green" id="buyReceive">0.00 VC</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" onclick="confirmExchange('buy')" id="buyBtn" disabled>
+            <i class="fas fa-shopping-cart"></i> Buy VC Coin
+          </button>
+        </div>
+
+        <!-- Sell Card -->
+        <div class="exchange-card animate-on-scroll" id="sellCard" style="display:none;">
+          <h3 style="margin-bottom: 20px; font-size: 1.2rem;">
+            <i class="fas fa-arrow-circle-up" style="margin-right: 8px; color: #ff4757;"></i>Sell VC Coin
+          </h3>
+
+          <div style="padding: 12px 16px; background: rgba(94,252,141,0.06); border: 1px solid rgba(94,252,141,0.15); border-radius: 8px; margin-bottom: 20px; font-size: 0.9rem;">
+            <i class="fas fa-wallet text-green" style="margin-right: 6px;"></i>
+            Available Balance: <strong class="text-green">5,240.00 VC</strong>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Amount in VC</label>
+            <div class="input-group">
+              <i class="fas fa-coins input-icon"></i>
+              <input type="number" class="form-input" id="sellAmount" placeholder="Enter VC amount" min="1" step="0.01" oninput="calculateSell()">
+            </div>
+            <div class="form-error" id="sellAmountError">Insufficient balance or invalid amount</div>
+          </div>
+
+          <div class="exchange-result" id="sellResult" style="display:none;">
+            <div class="result-row">
+              <span>VC Amount</span>
+              <span id="sellVC">0.00 VC</span>
+            </div>
+            <div class="result-row">
+              <span>Exchange Rate</span>
+              <span>1 VC = $<span id="sellRate">2.45</span></span>
+            </div>
+            <div class="result-row">
+              <span>Admin Fee (5%)</span>
+              <span style="color: #ff4757;" id="sellFee">-$0.00</span>
+            </div>
+            <div class="result-row total">
+              <span>You Receive</span>
+              <span class="text-cyan" id="sellReceive">$0.00 USDT</span>
+            </div>
+          </div>
+
+          <button class="btn btn-secondary btn-block btn-lg" onclick="confirmExchange('sell')" id="sellBtn" disabled>
+            <i class="fas fa-hand-holding-usd"></i> Sell VC Coin
+          </button>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="table-container animate-on-scroll" style="margin-top: 32px;">
+          <div class="table-header">
+            <h3><i class="fas fa-history" style="margin-right: 8px;"></i>Exchange History</h3>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Rate</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Feb 25, 2026</td>
+                  <td><span class="type-badge buy"><i class="fas fa-arrow-down" style="margin-right:4px;"></i>Buy</span></td>
+                  <td>500 VC</td>
+                  <td>$2.45</td>
+                  <td>$1,225.00</td>
+                  <td><span class="status-badge completed"><i class="fas fa-circle" style="font-size:6px;"></i> Completed</span></td>
+                </tr>
+                <tr>
+                  <td>Feb 24, 2026</td>
+                  <td><span class="type-badge sell"><i class="fas fa-arrow-up" style="margin-right:4px;"></i>Sell</span></td>
+                  <td>200 VC</td>
+                  <td>$2.40</td>
+                  <td>$480.00</td>
+                  <td><span class="status-badge completed"><i class="fas fa-circle" style="font-size:6px;"></i> Completed</span></td>
+                </tr>
+                <tr>
+                  <td>Feb 23, 2026</td>
+                  <td><span class="type-badge buy"><i class="fas fa-arrow-down" style="margin-right:4px;"></i>Buy</span></td>
+                  <td>1,000 VC</td>
+                  <td>$2.38</td>
+                  <td>$2,380.00</td>
+                  <td><span class="status-badge completed"><i class="fas fa-circle" style="font-size:6px;"></i> Completed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRMATION MODAL ===== -->
+  <div class="modal-overlay" id="exchangeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Confirm Transaction</h3>
+        <button class="modal-close" onclick="closeModal('exchangeModal')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="modalContent">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('exchangeModal')">Cancel</button>
+        <button class="btn btn-primary btn-sm" id="modalConfirmBtn" onclick="executeExchange()">
+          <i class="fas fa-check"></i> Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS MODAL ===== -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="modal-body">
+        <div class="success-animation">
+          <div class="success-checkmark">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3 id="successTitle">Transaction Successful!</h3>
+          <p id="successMessage">Your transaction has been processed successfully.</p>
+          <button class="btn btn-primary" onclick="closeModal('successModal')">
+            <i class="fas fa-check"></i> Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">VC</div>
+            <span>VC Coin</span>
+          </a>
+          <p>The future of cryptocurrency investment. Build your wealth with our secure, transparent, and rewarding platform.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="exchange.html">Exchange</a>
+          <a href="convert.html">Convert VC</a>
+          <a href="withdraw.html">Withdraw</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Disclaimer</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VC Coin. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check if URL has #sell hash
+      if (window.location.hash === '#sell') {
+        switchExchange('sell');
+      }
+    });
+  </script>
+</body>
+</html>

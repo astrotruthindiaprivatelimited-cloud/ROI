@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VC Coin - The Future of Cryptocurrency Investment</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">VC</div>
+        <span>VC Coin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="exchange.html">Exchange</a>
+        <a href="convert.html">Convert</a>
+        <a href="withdraw.html">Withdraw</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-wallet" id="navWallet" style="display:none;">
+          <i class="fas fa-wallet"></i>
+          <span id="navBalance">0.00 VC</span>
+        </div>
+        <div class="nav-user" id="navUser" style="display:none;" onclick="toggleUserDropdown()">
+          <span id="navUserInitial">U</span>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <a href="dashboard.html#wallet"><i class="fas fa-wallet"></i> My Wallet</a>
+            <a href="dashboard.html#referral"><i class="fas fa-users"></i> Referrals</a>
+            <div class="divider"></div>
+            <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+        <a href="login.html" class="btn btn-outline btn-sm" id="loginBtn">Login</a>
+        <a href="signup.html" class="btn btn-primary btn-sm" id="signupBtn">Sign Up</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MOBILE NAV ===== -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+    <a href="exchange.html"><i class="fas fa-exchange-alt"></i> Exchange</a>
+    <a href="convert.html"><i class="fas fa-sync-alt"></i> Convert</a>
+    <a href="withdraw.html"><i class="fas fa-money-bill-wave"></i> Withdraw</a>
+    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a href="admin.html"><i class="fas fa-cog"></i> Admin</a>
+    <div class="mobile-nav-actions">
+      <a href="login.html" class="btn btn-outline btn-block" id="mobileLoginBtn">Login</a>
+      <a href="signup.html" class="btn btn-primary btn-block" id="mobileSignupBtn">Sign Up</a>
+      <a href="#" class="btn btn-ghost btn-block" id="mobileLogoutBtn" style="display:none;" onclick="logout(); return false;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Live Trading Active
+        </div>
+        <h1>Invest in <span class="gradient-text">VC Coin</span> &amp; Earn Daily Returns</h1>
+        <p>The next-generation cryptocurrency investment platform with a powerful 6-Level commission system. Start with just 1000 VC and grow your portfolio exponentially.</p>
+        <div class="hero-actions">
+          <a href="signup.html" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Get Started</a>
+          <a href="exchange.html" class="btn btn-outline btn-lg"><i class="fas fa-chart-line"></i> Start Trading</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat animate-on-scroll">
+            <div class="stat-value" data-count="15280">0</div>
+            <div class="stat-label">Active Investors</div>
+          </div>
+          <div class="hero-stat animate-on-scroll">
+            <div class="stat-value">$<span data-count="2450000">0</span></div>
+            <div class="stat-label">Total Volume</div>
+          </div>
+          <div class="hero-stat animate-on-scroll">
+            <div class="stat-value" data-count="98">0</div>
+            <div class="stat-label">Countries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-coin">VC</div>
+      <div class="orbit">
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+      </div>
+      <div class="orbit">
+        <div class="orbit-dot"></div>
+        <div class="orbit-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICE TICKER ===== -->
+  <div class="container">
+    <div class="price-ticker animate-on-scroll">
+      <div class="ticker-item">
+        <div class="ticker-icon">VC</div>
+        <div>
+          <div class="ticker-info"><span class="ticker-name">VC / USDT</span></div>
+          <div style="display:flex; align-items:center;">
+            <span class="ticker-price" id="tickerPrice">$2.45</span>
+            <span class="ticker-change up" id="tickerChange">+5.2%</span>
+          </div>
+        </div>
+      </div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item">
+        <div class="ticker-icon" style="background: linear-gradient(135deg, var(--purple), var(--blue));">24h</div>
+        <div>
+          <div class="ticker-info"><span class="ticker-name">24h Volume</span></div>
+          <span class="ticker-price">$1.2M</span>
+        </div>
+      </div>
+      <div class="ticker-divider"></div>
+      <div class="ticker-item">
+        <div class="ticker-icon" style="background: linear-gradient(135deg, var(--cyan), var(--blue));">MC</div>
+        <div>
+          <div class="ticker-info"><span class="ticker-name">Market Cap</span></div>
+          <span class="ticker-price">$48.5M</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-tag"><i class="fas fa-star"></i> Platform Features</div>
+        <h2>Everything You Need to <span class="text-green">Grow Your Wealth</span></h2>
+        <p>Our platform offers a complete suite of tools for cryptocurrency investment and portfolio management.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon green"><i class="fas fa-shopping-cart"></i></div>
+          <h3>Buy VC Coin</h3>
+          <p>Purchase VC Coin instantly using USDT with real-time exchange rates and minimal fees.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon purple"><i class="fas fa-hand-holding-usd"></i></div>
+          <h3>Sell VC Coin</h3>
+          <p>Sell your VC holdings at the best market rates with instant settlement to your wallet.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon cyan"><i class="fas fa-sync-alt"></i></div>
+          <h3>USDT Conversion</h3>
+          <p>Convert VC to USDT seamlessly with transparent fee structure and live rate updates.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon blue"><i class="fas fa-money-bill-wave"></i></div>
+          <h3>Easy Withdrawal</h3>
+          <p>Withdraw your earnings anytime with minimum 500 VC. Fast processing with admin approval.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon purple"><i class="fas fa-chart-line"></i></div>
+          <h3>Investment Plans</h3>
+          <p>Start investing with minimum 1000 VC and earn daily returns on your portfolio value.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon green"><i class="fas fa-users"></i></div>
+          <h3>6-Level Referral</h3>
+          <p>Earn commissions across 6 levels when your referrals invest. Build your network and earn passively.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6-LEVEL COMMISSION ===== -->
+  <section class="section commission-section" id="commission">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-tag"><i class="fas fa-layer-group"></i> Commission System</div>
+        <h2>Earn With Our <span class="text-purple">6-Level</span> Commission</h2>
+        <p>Our revolutionary multi-level commission system rewards you for building your network of investors.</p>
+      </div>
+      <div class="commission-grid">
+        <div class="commission-level animate-on-scroll">
+          <div class="level-num">1</div>
+          <div class="level-percent text-green">10%</div>
+          <div class="level-label">Direct Referral</div>
+        </div>
+        <div class="commission-level animate-on-scroll">
+          <div class="level-num">2</div>
+          <div class="level-percent text-cyan">5%</div>
+          <div class="level-label">2nd Level</div>
+        </div>
+        <div class="commission-level animate-on-scroll">
+          <div class="level-num">3</div>
+          <div class="level-percent" style="color: var(--blue);">3%</div>
+          <div class="level-label">3rd Level</div>
+        </div>
+        <div class="commission-level animate-on-scroll">
+          <div class="level-num">4</div>
+          <div class="level-percent text-purple">2%</div>
+          <div class="level-label">4th Level</div>
+        </div>
+        <div class="commission-level animate-on-scroll">
+          <div class="level-num">5</div>
+          <div class="level-percent">1.5%</div>
+          <div class="level-label">5th Level</div>
+        </div>
+        <div class="commission-level animate-on-scroll">
+          <div class="level-num">6</div>
+          <div class="level-percent text-green">1%</div>
+          <div class="level-label">6th Level</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INVESTMENT PLAN ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="invest-plan animate-on-scroll">
+        <div class="invest-plan-content">
+          <div class="section-tag" style="margin-bottom:16px;"><i class="fas fa-gem"></i> Premium Plan</div>
+          <h3>Start Your Investment Journey With <span class="text-green">1000 VC</span></h3>
+          <p style="color: var(--text-secondary); margin-top: 12px;">Join thousands of investors who are already earning daily returns through our secure platform.</p>
+          <div class="invest-plan-features">
+            <div class="invest-feature">
+              <div class="check"><i class="fas fa-check"></i></div>
+              <span>Minimum Investment: 1000 VC</span>
+            </div>
+            <div class="invest-feature">
+              <div class="check"><i class="fas fa-check"></i></div>
+              <span>Daily ROI on Investments</span>
+            </div>
+            <div class="invest-feature">
+              <div class="check"><i class="fas fa-check"></i></div>
+              <span>6-Level Commission Income</span>
+            </div>
+            <div class="invest-feature">
+              <div class="check"><i class="fas fa-check"></i></div>
+              <span>Instant Buy/Sell Execution</span>
+            </div>
+            <div class="invest-feature">
+              <div class="check"><i class="fas fa-check"></i></div>
+              <span>5% Admin Fee Only</span>
+            </div>
+            <div class="invest-feature">
+              <div class="check"><i class="fas fa-check"></i></div>
+              <span>Withdraw Anytime (500 VC min)</span>
+            </div>
+          </div>
+          <div style="margin-top: 28px;">
+            <a href="signup.html" class="btn btn-primary btn-lg"><i class="fas fa-arrow-right"></i> Start Investing Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIVE TRANSACTION FEED ===== -->
+  <section class="section" id="live-feed">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <div class="section-tag"><i class="fas fa-bolt"></i> Live Feed</div>
+        <h2>Recent <span class="text-cyan">Transactions</span></h2>
+        <p>See real-time activity on our platform. Join the growing community of VC investors.</p>
+      </div>
+      <div class="grid live-feed-grid" style="grid-template-columns: 1fr 1fr; gap: 24px;">
+        <div class="glass-card animate-on-scroll">
+          <h3 style="margin-bottom: 16px; font-size: 1rem;"><i class="fas fa-arrow-circle-up text-green" style="margin-right: 8px;"></i>Recent Investments</h3>
+          <div class="live-feed" id="investFeed"></div>
+        </div>
+        <div class="glass-card animate-on-scroll">
+          <h3 style="margin-bottom: 16px; font-size: 1rem;"><i class="fas fa-arrow-circle-down text-cyan" style="margin-right: 8px;"></i>Recent Withdrawals</h3>
+          <div class="live-feed" id="withdrawFeed"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">VC</div>
+            <span>VC Coin</span>
+          </a>
+          <p>The future of cryptocurrency investment. Build your wealth with our secure, transparent, and rewarding platform designed for both beginners and experienced investors.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="exchange.html">Exchange</a>
+          <a href="convert.html">Convert VC</a>
+          <a href="withdraw.html">Withdraw</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Security</a>
+          <a href="#">API Docs</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Disclaimer</a>
+          <div class="footer-newsletter">
+            <h4 style="margin-bottom: 8px; margin-top: 16px;">Newsletter</h4>
+            <div class="newsletter-form">
+              <input type="email" placeholder="Your email" id="newsletterEmail">
+              <button onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VC Coin. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- ===== SESSION TIMEOUT WARNING ===== -->
+  <div class="session-warning" id="sessionWarning">
+    <i class="fas fa-exclamation-triangle" style="color: #ffc107;"></i>
+    <span>Your session will expire in <span class="warning-timer" id="sessionTimer">5:00</span></span>
+    <button class="btn btn-sm btn-primary" onclick="extendSession()">Extend Session</button>
+    <button class="btn btn-sm btn-ghost" onclick="dismissSessionWarning()"><i class="fas fa-times"></i></button>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Initialize home page live feeds
+    document.addEventListener('DOMContentLoaded', function() {
+      generateLiveFeed('investFeed', 'invest');
+      generateLiveFeed('withdrawFeed', 'withdraw');
+      initCounters();
+    });
+  </script>
+</body>
+</html>

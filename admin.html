@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - VC Coin</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">VC</div>
+        <span>VC Coin</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="exchange.html">Exchange</a>
+        <a href="convert.html">Convert</a>
+        <a href="withdraw.html">Withdraw</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="admin.html" class="active">Admin</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-user" id="navUser" onclick="toggleUserDropdown()">
+          <span id="navUserInitial" style="font-size:0.7rem;">A</span>
+          <div class="user-dropdown" id="userDropdown">
+            <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+            <div class="divider"></div>
+            <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+          </div>
+        </div>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    <a href="exchange.html"><i class="fas fa-exchange-alt"></i> Exchange</a>
+    <a href="convert.html"><i class="fas fa-sync-alt"></i> Convert</a>
+    <a href="withdraw.html"><i class="fas fa-money-bill-wave"></i> Withdraw</a>
+    <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+    <a href="admin.html" class="active"><i class="fas fa-cog"></i> Admin</a>
+    <div class="mobile-nav-actions">
+      <a href="#" class="btn btn-ghost btn-block" onclick="logout(); return false;">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <div class="dashboard page-content">
+    <div class="container">
+
+      <div class="dash-welcome animate-on-scroll">
+        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
+          <span style="padding: 4px 12px; background: rgba(132,119,209,0.15); border: 1px solid rgba(132,119,209,0.3); border-radius: 50px; font-size: 0.75rem; color: var(--purple); font-weight: 600;">ADMIN PANEL</span>
+        </div>
+        <h1>Admin <span class="text-purple">Dashboard</span></h1>
+        <p>Manage platform settings, users, and exchange rates</p>
+      </div>
+
+      <!-- Admin Stats -->
+      <div class="admin-stats animate-on-scroll">
+        <div class="admin-stat-card">
+          <div class="stat-icon" style="background: rgba(94,252,141,0.12); color: var(--green);"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <div class="stat-value text-green">15,280</div>
+            <div class="stat-label">Total Users</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="stat-icon" style="background: rgba(142,249,243,0.12); color: var(--cyan);"><i class="fas fa-exchange-alt"></i></div>
+          <div class="stat-info">
+            <div class="stat-value text-cyan">42,850</div>
+            <div class="stat-label">Total Transactions</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="stat-icon" style="background: rgba(132,119,209,0.12); color: var(--purple);"><i class="fas fa-dollar-sign"></i></div>
+          <div class="stat-info">
+            <div class="stat-value text-purple">$2.45M</div>
+            <div class="stat-label">Total Volume</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="stat-icon" style="background: rgba(147,190,224,0.12); color: var(--blue);"><i class="fas fa-wallet"></i></div>
+          <div class="stat-info">
+            <div class="stat-value" style="color: var(--blue);">$185K</div>
+            <div class="stat-label">Admin Revenue</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform Charts -->
+      <div class="admin-charts-row animate-on-scroll" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;">
+        <div class="chart-container" style="margin-bottom: 0;">
+          <div class="chart-header">
+            <h3><i class="fas fa-chart-bar text-green" style="margin-right: 8px;"></i>Revenue</h3>
+          </div>
+          <canvas id="adminRevenueChart" style="height: 220px;"></canvas>
+        </div>
+        <div class="chart-container" style="margin-bottom: 0;">
+          <div class="chart-header">
+            <h3><i class="fas fa-user-plus text-cyan" style="margin-right: 8px;"></i>User Growth</h3>
+          </div>
+          <canvas id="adminUserChart" style="height: 220px;"></canvas>
+        </div>
+      </div>
+
+      <!-- Exchange Rate Controls -->
+      <div class="admin-controls animate-on-scroll">
+        <h3 style="margin-bottom: 20px; font-size: 1.1rem;"><i class="fas fa-sliders-h text-purple" style="margin-right: 8px;"></i>Exchange Rate Controls</h3>
+        
+        <div class="control-row">
+          <div class="control-label">
+            VC/USDT Exchange Rate
+            <small>Current rate displayed to users</small>
+          </div>
+          <div class="control-input">
+            <span style="color: var(--text-muted);">$</span>
+            <input type="number" id="adminRate" value="2.45" step="0.01" min="0.01" onchange="updateAdminRate()">
+            <span style="color: var(--text-muted);">USDT</span>
+            <button class="btn btn-primary btn-sm" onclick="saveAdminRate()">Save</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">
+            Admin Fee Percentage
+            <small>Applied on all transactions</small>
+          </div>
+          <div class="control-input">
+            <input type="range" class="range-slider" id="adminFeeSlider" min="0" max="15" step="0.5" value="5" oninput="updateFeeDisplay()">
+            <span id="adminFeeDisplay" style="font-weight: 700; color: var(--cyan); min-width: 40px; text-align: center;">5%</span>
+            <button class="btn btn-primary btn-sm" onclick="saveAdminFee()">Save</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">
+            Minimum Withdrawal
+            <small>Minimum VC for withdrawal</small>
+          </div>
+          <div class="control-input">
+            <input type="number" id="adminMinWithdraw" value="500" step="100" min="100">
+            <span style="color: var(--text-muted);">VC</span>
+            <button class="btn btn-primary btn-sm" onclick="saveMinWithdraw()">Save</button>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="control-label">
+            Minimum Investment
+            <small>Minimum VC to start investing</small>
+          </div>
+          <div class="control-input">
+            <input type="number" id="adminMinInvest" value="1000" step="100" min="100">
+            <span style="color: var(--text-muted);">VC</span>
+            <button class="btn btn-primary btn-sm" onclick="saveMinInvest()">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bonus Configuration -->
+      <div class="admin-controls animate-on-scroll">
+        <h3 style="margin-bottom: 20px; font-size: 1.1rem;"><i class="fas fa-gift text-green" style="margin-right: 8px;"></i>Commission Configuration</h3>
+        
+        <div class="control-row">
+          <div class="control-label">Level 1 Commission <small>Direct Referral</small></div>
+          <div class="control-input">
+            <input type="range" class="range-slider" min="0" max="20" step="0.5" value="10" oninput="this.nextElementSibling.textContent=this.value+'%'">
+            <span style="font-weight: 700; color: var(--green); min-width: 40px; text-align: center;">10%</span>
+          </div>
+        </div>
+        <div class="control-row">
+          <div class="control-label">Level 2 Commission</div>
+          <div class="control-input">
+            <input type="range" class="range-slider" min="0" max="15" step="0.5" value="5" oninput="this.nextElementSibling.textContent=this.value+'%'">
+            <span style="font-weight: 700; color: var(--cyan); min-width: 40px; text-align: center;">5%</span>
+          </div>
+        </div>
+        <div class="control-row">
+          <div class="control-label">Level 3 Commission</div>
+          <div class="control-input">
+            <input type="range" class="range-slider" min="0" max="10" step="0.5" value="3" oninput="this.nextElementSibling.textContent=this.value+'%'">
+            <span style="font-weight: 700; color: var(--blue); min-width: 40px; text-align: center;">3%</span>
+          </div>
+        </div>
+        <div class="control-row">
+          <div class="control-label">Level 4 Commission</div>
+          <div class="control-input">
+            <input type="range" class="range-slider" min="0" max="10" step="0.5" value="2" oninput="this.nextElementSibling.textContent=this.value+'%'">
+            <span style="font-weight: 700; color: var(--purple); min-width: 40px; text-align: center;">2%</span>
+          </div>
+        </div>
+        <div class="control-row">
+          <div class="control-label">Level 5 Commission</div>
+          <div class="control-input">
+            <input type="range" class="range-slider" min="0" max="10" step="0.5" value="1.5" oninput="this.nextElementSibling.textContent=this.value+'%'">
+            <span style="font-weight: 700; min-width: 40px; text-align: center;">1.5%</span>
+          </div>
+        </div>
+        <div class="control-row">
+          <div class="control-label">Level 6 Commission</div>
+          <div class="control-input">
+            <input type="range" class="range-slider" min="0" max="10" step="0.5" value="1" oninput="this.nextElementSibling.textContent=this.value+'%'">
+            <span style="font-weight: 700; color: var(--green); min-width: 40px; text-align: center;">1%</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px; text-align: right;">
+          <button class="btn btn-primary" onclick="showToast('Commission rates saved successfully!', 'success')">
+            <i class="fas fa-save"></i> Save All Commission Rates
+          </button>
+        </div>
+      </div>
+
+      <!-- User Management -->
+      <div class="table-container animate-on-scroll">
+        <div class="table-header">
+          <h3><i class="fas fa-users" style="margin-right: 8px;"></i>User Management</h3>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" class="form-input" placeholder="Search users..." style="width: 200px; padding: 8px 12px; font-size: 0.85rem;">
+            <button class="btn btn-primary btn-sm"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>VC Balance</th>
+                <th>Invested</th>
+                <th>Referrals</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#VC001</td>
+                <td>John Doe</td>
+                <td>john@example.com</td>
+                <td class="text-green" style="font-weight:600;">5,240 VC</td>
+                <td>3,500 VC</td>
+                <td>8</td>
+                <td><span class="status-badge approved"><i class="fas fa-circle" style="font-size:6px;"></i> Active</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-eye"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-edit"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px; color: #ff4757;"><i class="fas fa-ban"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>#VC002</td>
+                <td>Alice Kim</td>
+                <td>alice@example.com</td>
+                <td class="text-green" style="font-weight:600;">12,800 VC</td>
+                <td>10,000 VC</td>
+                <td>24</td>
+                <td><span class="status-badge approved"><i class="fas fa-circle" style="font-size:6px;"></i> Active</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-eye"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-edit"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px; color: #ff4757;"><i class="fas fa-ban"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>#VC003</td>
+                <td>Bob Martin</td>
+                <td>bob@example.com</td>
+                <td class="text-green" style="font-weight:600;">3,100 VC</td>
+                <td>2,000 VC</td>
+                <td>5</td>
+                <td><span class="status-badge approved"><i class="fas fa-circle" style="font-size:6px;"></i> Active</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-eye"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-edit"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px; color: #ff4757;"><i class="fas fa-ban"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>#VC004</td>
+                <td>Carol Parker</td>
+                <td>carol@example.com</td>
+                <td class="text-green" style="font-weight:600;">8,450 VC</td>
+                <td>5,000 VC</td>
+                <td>15</td>
+                <td><span class="status-badge pending"><i class="fas fa-circle" style="font-size:6px;"></i> Pending</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-eye"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-edit"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px; color: #ff4757;"><i class="fas fa-ban"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>#VC005</td>
+                <td>David Rivera</td>
+                <td>david@example.com</td>
+                <td class="text-green" style="font-weight:600;">950 VC</td>
+                <td>0 VC</td>
+                <td>1</td>
+                <td><span class="status-badge rejected"><i class="fas fa-circle" style="font-size:6px;"></i> Suspended</span></td>
+                <td>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-eye"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px;"><i class="fas fa-edit"></i></button>
+                  <button class="btn btn-ghost btn-sm" style="padding: 4px 8px; color: var(--green);"><i class="fas fa-check"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pending Withdrawals -->
+      <div class="table-container animate-on-scroll">
+        <div class="table-header">
+          <h3><i class="fas fa-clock text-purple" style="margin-right: 8px;"></i>Pending Withdrawals</h3>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Request ID</th>
+                <th>User</th>
+                <th>Amount</th>
+                <th>Net USDT</th>
+                <th>Wallet</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#WD1082</td>
+                <td>John Doe</td>
+                <td>800 VC</td>
+                <td>$1,786.00</td>
+                <td style="font-family: monospace; font-size: 0.8rem;">TXx3j...8f4d</td>
+                <td>Feb 22, 2026</td>
+                <td>
+                  <button class="btn btn-primary btn-sm" style="padding: 6px 12px;" onclick="showToast('Withdrawal approved!', 'success')"><i class="fas fa-check"></i> Approve</button>
+                  <button class="btn btn-outline btn-sm" style="padding: 6px 12px; border-color: #ff4757; color: #ff4757;" onclick="showToast('Withdrawal rejected', 'error')"><i class="fas fa-times"></i> Reject</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#WD1083</td>
+                <td>Carol Parker</td>
+                <td>1,200 VC</td>
+                <td>$2,793.00</td>
+                <td style="font-family: monospace; font-size: 0.8rem;">BNb7k...2a1e</td>
+                <td>Feb 24, 2026</td>
+                <td>
+                  <button class="btn btn-primary btn-sm" style="padding: 6px 12px;" onclick="showToast('Withdrawal approved!', 'success')"><i class="fas fa-check"></i> Approve</button>
+                  <button class="btn btn-outline btn-sm" style="padding: 6px 12px; border-color: #ff4757; color: #ff4757;" onclick="showToast('Withdrawal rejected', 'error')"><i class="fas fa-times"></i> Reject</button>
+                </td>
+              </tr>
+              <tr>
+                <td>#WD1084</td>
+                <td>Alice Kim</td>
+                <td>2,500 VC</td>
+                <td>$5,821.25</td>
+                <td style="font-family: monospace; font-size: 0.8rem;">TXx9m...5c7b</td>
+                <td>Feb 25, 2026</td>
+                <td>
+                  <button class="btn btn-primary btn-sm" style="padding: 6px 12px;" onclick="showToast('Withdrawal approved!', 'success')"><i class="fas fa-check"></i> Approve</button>
+                  <button class="btn btn-outline btn-sm" style="padding: 6px 12px; border-color: #ff4757; color: #ff4757;" onclick="showToast('Withdrawal rejected', 'error')"><i class="fas fa-times"></i> Reject</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">VC</div>
+            <span>VC Coin</span>
+          </a>
+          <p>The future of cryptocurrency investment. Admin panel for platform management.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="exchange.html">Exchange</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 VC Coin. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <button class="back-to-top" id="backToTop" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initAdminCharts();
+    });
+  </script>
+</body>
+</html>
